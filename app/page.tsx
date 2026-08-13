@@ -52,6 +52,7 @@ export default function HomePage() {
   const dailySummary = dailyState.category === null || dailyState.selectedCards.length !== 3 ? '' : buildDailySummary(dailyState.selectedCards, dailyState.category);
   const allDailyCardsRevealed = dailyState.selectedCards.length === 3 && dailyState.revealedIds.length === 3;
   const allSpreadCardsRevealed = spreadCards.length > 0 && spreadCards.every((drawnCard) => drawnCard.revealed);
+  const canShowSpreadReading = !spreadDrawing && allSpreadCardsRevealed;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -70,16 +71,16 @@ export default function HomePage() {
   }, [allDailyCardsRevealed]);
 
   useEffect(() => {
-    if (spreadCards.length > 0 && !allSpreadCardsRevealed) {
+    if (spreadCards.length > 0 && !canShowSpreadReading) {
       spreadCardsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [allSpreadCardsRevealed, spreadCards.length]);
+  }, [canShowSpreadReading, spreadCards.length]);
 
   useEffect(() => {
-    if (allSpreadCardsRevealed) {
+    if (canShowSpreadReading) {
       spreadResultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [allSpreadCardsRevealed]);
+  }, [canShowSpreadReading]);
 
   useEffect(() => {
     if (cardGallery === null) {
@@ -341,7 +342,7 @@ export default function HomePage() {
           ))}
         </div>
         {spreadCards.length > 0 && !allSpreadCardsRevealed && !spreadDrawing ? <button className="primary-button small-button" type="button" onClick={revealSpreadCards}>翻开全部</button> : null}
-        {allSpreadCardsRevealed ? (
+        {canShowSpreadReading ? (
           <div className="reading-anchor" ref={spreadResultRef}><ReadingPanel title={`${spread.name}解读`} cards={spreadCards.map((drawnCard) => drawnCard.card)} summary={buildSpreadSummary(spreadCards.map((drawnCard) => drawnCard.card), spread, spreadQuestion)} labels={spread.labels} /></div>
         ) : null}
         {spreadCards.length > 0 && !spreadDrawing ? <button className="ghost-button reset-button" type="button" onClick={() => setSpreadCards([])}>重新解读</button> : null}
