@@ -1,0 +1,30 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+.next/
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Local verification artifacts
+mobile-*.png
+
+# Reference / unused design files
+design/main-ui-design.png
+design/sample.jpeg
